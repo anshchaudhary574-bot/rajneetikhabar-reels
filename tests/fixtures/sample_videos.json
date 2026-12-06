@@ -1,0 +1,223 @@
+{
+ "_note": "Sample politics scripts for test mode (6 Dec 2026 stories). Test runs are never posted and never change story history.",
+ "story_outlets": [
+  [
+   "Outlook India",
+   "The Federal",
+   "ThePrint",
+   "UNI"
+  ],
+  [
+   "Deccan Herald",
+   "The Hindu",
+   "Outlook India"
+  ],
+  [
+   "Deccan Herald",
+   "Free Press Journal",
+   "Asianet Newsable"
+  ],
+  [
+   "The Hindu"
+  ],
+  [
+   "Deccan Herald",
+   "ThePrint",
+   "Outlook India"
+  ]
+ ],
+ "videos": [
+  {
+   "kind": "roundup",
+   "index": 0,
+   "title": "Aaj ki Top 5 Rajneeti Khabrein",
+   "flags": [],
+   "scenes": [
+    {
+     "type": "hook",
+     "voice": "आज की पाँच बड़ी राजनीति की ख़बरें, एक मिनट में।",
+     "caption": "Aaj ki 5 badi rajneeti ki khabrein, ek minute mein.",
+     "highlight": [
+      "5 badi"
+     ],
+     "icon": "spark",
+     "stat": null,
+     "photo_subject": "Parliament House (India)"
+    },
+    {
+     "type": "story",
+     "headline": "Rajyon mein manzoori shuru",
+     "voice": "पहली ख़बर। महिला आरक्षण वाला संविधान संशोधन अब राज्यों के पास है। कम से कम चौदह राज्यों की मंज़ूरी ज़रूरी है, और बिहार व मणिपुर में सात दिसंबर को विशेष सत्र होगा।",
+     "caption": "Mahila aarakshan sanshodhan ab rajyon mein; kam se kam 14 rajyon ki manzoori zaroori.",
+     "highlight": [
+      "14 rajyon"
+     ],
+     "icon": "law",
+     "stat": {
+      "value": "14/28",
+      "label": "rajyon ki manzoori"
+     },
+     "photo_subject": "Parliament House (India)"
+    },
+    {
+     "type": "story",
+     "headline": "Ladakh ke nateeje",
+     "voice": "दूसरी ख़बर। लद्दाख हिल काउंसिल चुनाव में लेह की बाईस में से उन्नीस सीटें कांग्रेस ने जीतीं। कारगिल में निर्दलीय उम्मीदवार सबसे बड़ा समूह बने।",
+     "caption": "Leh hill council mein Congress ko 22 mein se 19 seatein; Kargil mein nirdaliya aage.",
+     "highlight": [
+      "19 seatein"
+     ],
+     "icon": "users",
+     "stat": {
+      "value": "19/22",
+      "label": "Leh council seatein"
+     },
+     "photo_subject": "Leh"
+    },
+    {
+     "type": "story",
+     "headline": "Rahul Gandhi ka aarop",
+     "voice": "तीसरी ख़बर। राहुल गांधी ने कहा कि नए परिसीमन क़ानून में एससी-एसटी की आरक्षित सीटें दो हज़ार ग्यारह की जनगणना के आधार पर तय होंगी।",
+     "caption": "Rahul Gandhi ne kaha, SC-ST seatein 2011 ki janganana par tay hongi.",
+     "highlight": [
+      "2011"
+     ],
+     "icon": "law",
+     "stat": null,
+     "photo_subject": "Rahul Gandhi"
+    },
+    {
+     "type": "story",
+     "headline": "Mehnge kiraye par mantri",
+     "voice": "चौथी ख़बर। नागरिक उड्डयन मंत्री राममोहन नायडू ने कहा कि सरकार एयरलाइंस से महंगे रूट्स पर उड़ानें बढ़ाने को कह रही है।",
+     "caption": "Mantri Rammohan Naidu ne kaha, mehnge roots par flights badhwane ki koshish.",
+     "highlight": [
+      "flights"
+     ],
+     "icon": "globe",
+     "stat": null,
+     "photo_subject": "Ram Mohan Naidu Kinjarapu"
+    },
+    {
+     "type": "story",
+     "headline": "Winter Session ki tareekh",
+     "voice": "पाँचवीं ख़बर। संसद का शीतकालीन सत्र इक्कीस से तीस दिसंबर तक चलेगा।",
+     "caption": "Sansad ka sheetkaleen satra 21 se 30 December tak chalega.",
+     "highlight": [
+      "21 se 30"
+     ],
+     "icon": "building",
+     "stat": {
+      "value": "21-30 Dec",
+      "label": "winter session"
+     },
+     "photo_subject": "Parliament House (India)"
+    },
+    {
+     "type": "outro",
+     "voice": "किस ख़बर पर पूरी वीडियो चाहिए? कमेंट में नंबर लिखिए और रोज़ की ख़बरों के लिए फ़ॉलो करें।",
+     "caption": "Kis khabar par poori video chahiye? Comment mein number likhiye.",
+     "highlight": [
+      "number"
+     ],
+     "icon": "bell",
+     "stat": null,
+     "photo_subject": null
+    }
+   ],
+   "ig_caption": "Aaj ki 5 badi rajneeti ki khabrein:\n1. Mahila aarakshan sanshodhan ab rajyon mein\n2. Ladakh hill council ke nateeje\n3. Rahul Gandhi: SC-ST seatein 2011 ki janganana par\n4. Mehnge hawai kiraye par mantri ka bayan\n5. Winter Session 21-30 December\nKis khabar par poori video chahiye? Comment karein.",
+   "hashtags": [
+    "#Parliament",
+    "#WomensReservation",
+    "#Ladakh"
+   ]
+  },
+  {
+   "kind": "single",
+   "index": 1,
+   "title": "Mahila aarakshan: ab rajyon ki baari",
+   "headline": "Women's quota amendment goes to state assemblies",
+   "flags": [],
+   "scenes": [
+    {
+     "type": "hook",
+     "voice": "महिलाओं के लिए तैंतीस प्रतिशत सीटों का फ़ैसला अब राज्यों के हाथ में है।",
+     "caption": "Mahilaon ke liye 33% seaton ka faisla ab rajyon ke haath mein.",
+     "highlight": [
+      "33%"
+     ],
+     "icon": "law",
+     "stat": null,
+     "photo_subject": "Parliament House (India)"
+    },
+    {
+     "type": "point",
+     "voice": "राज्यसभा ने तीन दिसंबर को एक सौ बत्तीसवाँ संविधान संशोधन एक सौ सतहत्तर बनाम पैंसठ वोटों से पास किया।",
+     "caption": "Rajya Sabha ne 3 December ko 132va sanshodhan 177-65 se paas kiya.",
+     "highlight": [
+      "177-65"
+     ],
+     "icon": "building",
+     "stat": {
+      "value": "177-65",
+      "label": "Rajya Sabha vote"
+     },
+     "photo_subject": "Rajya Sabha"
+    },
+    {
+     "type": "point",
+     "voice": "क़ानून बनने के लिए अट्ठाईस में से कम से कम चौदह राज्यों की विधानसभाओं की मंज़ूरी ज़रूरी है।",
+     "caption": "Kanoon banne ke liye 28 mein se kam se kam 14 rajyon ki manzoori zaroori.",
+     "highlight": [
+      "14 rajyon"
+     ],
+     "icon": "law",
+     "stat": {
+      "value": "14/28",
+      "label": "rajyon ki manzoori"
+     },
+     "photo_subject": null
+    },
+    {
+     "type": "point",
+     "voice": "बिहार और मणिपुर में सात दिसंबर को और मेघालय में नौ दिसंबर को विशेष सत्र बुलाया गया है।",
+     "caption": "Bihar, Manipur mein 7 December aur Meghalaya mein 9 December ko vishesh satra.",
+     "highlight": [
+      "7 December"
+     ],
+     "icon": "building",
+     "stat": null,
+     "photo_subject": "Bihar Legislative Assembly"
+    },
+    {
+     "type": "why",
+     "voice": "मंज़ूरी पूरी होने पर दो हज़ार उनतीस से लोकसभा और विधानसभाओं में महिलाओं के लिए सीटें आरक्षित होंगी।",
+     "caption": "Manzoori ke baad 2029 se Lok Sabha aur vidhan sabhaon mein mahilaon ke liye seatein aarakshit hongi.",
+     "highlight": [
+      "2029"
+     ],
+     "icon": "users",
+     "stat": null,
+     "photo_subject": "Lok Sabha"
+    },
+    {
+     "type": "question",
+     "voice": "आपके हिसाब से महिला आरक्षण से संसद के काम में क्या बदलेगा? कमेंट में बताइए।",
+     "caption": "Mahila aarakshan se sansad ke kaam mein kya badlega? Comment mein batayein.",
+     "highlight": [
+      "kya badlega"
+     ],
+     "icon": "question",
+     "stat": null,
+     "photo_subject": null
+    }
+   ],
+   "ig_caption": "Mahila aarakshan wala 132va samvidhan sanshodhan ab rajyon mein.\nKanoon banne ke liye 28 mein se kam se kam 14 rajyon ki manzoori zaroori.\nBihar aur Manipur mein 7 December ko vishesh satra.\nSource: Outlook India, The Federal, ThePrint\nAapki raay comment mein likhein.",
+   "hashtags": [
+    "#WomensReservation",
+    "#Parliament",
+    "#Delimitation"
+   ]
+  }
+ ]
+}

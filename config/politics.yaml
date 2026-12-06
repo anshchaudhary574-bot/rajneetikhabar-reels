@@ -1,0 +1,112 @@
+# ---------------------------------------------------------------
+# Page: RajneetiKhabar (India national politics)
+# Edit this file to change niche, rules, look, voice, schedule or posting.
+# ---------------------------------------------------------------
+id: politics
+display_name: "RajneetiKhabar"
+handle: "@rajneetikhabar"          # if taken: @rajneetikhabar.ai or @rajneeti.khabar
+tagline: "RAJNEETI NEWS"
+niche_description: >
+  India national politics: Parliament (Lok Sabha, Rajya Sabha, bills, sessions),
+  Union government and cabinet decisions, ministries, national parties and their
+  leaders, Election Commission, national and major state elections, Supreme Court
+  rulings on governance, and government policies that affect citizens.
+  Skip crime, gossip, personal fights, opinion columns and purely local news.
+
+# Words used in the roundup opener
+roundup_hook: "aaj ki 5 badi rajneeti ki khabrein"
+
+# Extra writing rules for this page (added to every script prompt)
+writer_rules: |
+  POLITICS RULES (very strict):
+  - Be strictly neutral between parties, leaders and governments.
+  - Every claim, allegation or criticism must be attributed to who said it
+    (Hindi: "X ने कहा", "Y ने आरोप लगाया"; caption: "X ne kaha", "Y ka aarop").
+    Never state a claim or allegation as fact.
+  - Never call anyone guilty, corrupt, liar, traitor or similar. No judgement words,
+    no mocking, no nicknames, no praise words for any side.
+  - No election predictions, no opinion polls, no exit poll numbers.
+  - No religion, caste or community framing unless that is the official news itself
+    (for example a law about reserved seats) — then state only what the law/decision says.
+  - When one side's claim is reported and the source gives the other side's response,
+    include it. Do not add a response that is not in the source.
+  - "why" scene = effect on citizens (rights, money, services, representation),
+    NOT which party gains or loses.
+  - "question" scene = about the issue itself. Never "kaun sahi hai", never
+    "kise vote denge", never ask viewers to pick a party or leader.
+  - Hook must be a plain fact, not a dramatic opinion.
+
+# ---- News sources ------------------------------------------------
+google_news:
+  hl: en-IN
+  gl: IN
+  ceid: "IN:en"
+  queries:
+    - "India politics when:1d"
+    - "Parliament Lok Sabha Rajya Sabha when:1d"
+    - "Union Cabinet approves when:1d"
+    - "Election Commission of India when:1d"
+    - "BJP OR Congress OR opposition when:1d"
+    - "Supreme Court government when:1d"
+  topics:
+    - NATION            # Google News India section
+
+feeds:
+  - https://www.thehindu.com/news/national/feeder/default.rss
+  - https://indianexpress.com/section/india/feed/
+  - https://indianexpress.com/section/political-pulse/feed/
+  - https://www.livemint.com/rss/politics
+  - https://economictimes.indiatimes.com/news/politics-and-nation/rssfeeds/1052732854.cms
+  - https://www.hindustantimes.com/feeds/rss/india-news/rssfeed.xml
+  - https://feeds.feedburner.com/ndtvnews-india-news
+  - https://theprint.in/category/politics/feed/
+  - https://www.business-standard.com/rss/politics-155.rss
+
+min_outlets: 3          # politics: a story needs 3+ different outlets
+lookback_hours: 30
+
+# ---- Safeguards ------------------------------------------------------
+neutrality_check: true  # second Gemini pass reviews every script; any issue -> not auto-posted
+ai_label: true          # ask Instagram to show the "AI info" label (posts anyway if refused)
+
+# ---- Slide photos (Wikipedia / Wikimedia Commons only) ---------------
+photos: true
+photo_licenses_note: >
+  Allowed: public domain, CC0, CC BY, CC BY-SA, GODL-India.
+  Never: NC / ND licences, non-free files, SVG logos, party logos/symbols/flags.
+
+# ---- Look (neutral colours, no party colours) ------------------------
+theme:
+  bg_top: "#0B1026"
+  bg_bottom: "#141A3A"
+  primary: "#A78BFA"     # violet
+  accent: "#38BDF8"      # sky blue
+  text: "#FFFFFF"
+  muted: "#A3ADCB"
+  card: "#1C2250"
+  grid: "#A78BFA"
+
+# ---- Voice ---------------------------------------------------------
+voice:
+  azure_voice: "hi-IN-MadhurNeural"
+  azure_rate: "+0%"                   # calmer than the tech page
+  kokoro_voice: "hm_omega"            # backup voice
+  kokoro_speed: 1.0
+
+# ---- Posting schedule (IST) ---------------------------------------
+# slot -> which video. 0 = roundup, 1..5 = story rank
+schedule:
+  - {time: "08:00", video: 0}
+  - {time: "09:00", video: 1}
+  - {time: "12:30", video: 2}
+  - {time: "15:30", video: 3}
+  - {time: "18:30", video: 4}
+  - {time: "21:00", video: 5}
+
+# false -> videos arrive on Telegram, you post manually.
+# true  -> posts to Instagram itself at the slot times (flagged videos never auto-post).
+auto_post: false
+send_reminders: true
+
+# Instagram allows only 5 hashtags per Reel: 3 about the story + these 2
+base_hashtags: ["#RajneetiKhabar", "#IndianPolitics"]
