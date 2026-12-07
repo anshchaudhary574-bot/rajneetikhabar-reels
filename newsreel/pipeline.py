@@ -371,5 +371,23 @@ def check():
     except Exception as e:  # noqa: BLE001
         ok = False
         print(f"❌ Telegram: {e}")
+    # Instagram (only when its secrets are set) — shows WHICH account the key posts to, posts nothing
+    if env("IG_USER_ID") or env("IG_ACCESS_TOKEN"):
+        try:
+            from .instagram import Instagram
+            ig = Instagram()
+            r = requests.get(f"{ig.base}/{ig.uid}", timeout=30,
+                             params={"fields": "username,name", "access_token": ig.token})
+            info = ig._check(r)
+            print(f"✅ Instagram: @{info.get('username')} ({info.get('name', '')}) — "
+                  f"{ig.quota_left()} posts left in the last 24 h. Auto-posting will go to THIS account.")
+            if "techkhabar" in str(info.get("username", "")).lower():
+                ok = False
+                print("❌ This is the TECH account. Put the RajneetiKhabar account id in IG_USER_ID.")
+        except Exception as e:  # noqa: BLE001
+            ok = False
+            print(f"❌ Instagram: {str(e)[:300]}")
+    else:
+        print("ℹ️ Instagram: not set up yet (IG_USER_ID / IG_ACCESS_TOKEN) — videos come to Telegram only")
     if not ok:
         raise SystemExit(1)
