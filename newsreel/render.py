@@ -11,6 +11,8 @@ from .util import hex_rgb
 
 W, H = 1080, 1920
 FPS = 30
+COVER_T = 1.6        # seconds: title, chip and photo fully shown
+COVER_FRAMES = 2     # 2 frames = 0.07 s, too short to notice when watching
 F_HEAVY = "Poppins ExtraBold"
 F_BOLD = "Poppins"          # used with BOLD weight
 F_SEMI = "Poppins SemiBold"
@@ -556,7 +558,8 @@ def render(spec, audio_wav, out_mp4, fps=FPS, preview_png=None):
             if i in marks:
                 el = time.monotonic() - t_start
                 rlog.info("  %s %d%% (%.0f frames/s)", name, marks[i], i / max(el, 0.01))
-            t = i / fps
+            # first frames = the finished title slide, so Instagram's cover (frame 0) is never blank
+            t = min(COVER_T, spec["total"] * 0.5) if i < COVER_FRAMES else i / fps
             reel.frame(cr, t)
             surf.flush()
             p.stdin.write(surf.get_data())

@@ -15,14 +15,12 @@ import requests
 from .util import env, log
 
 GRAPH = "https://graph.facebook.com/{ver}"
-COVER_MS = 1500   # cover = the frame at 1.5 s (title fully shown); frame 0 is still blank
+COVER_MS = 0      # cover = frame 0, which render.py draws as the finished title slide
 RUPLOAD = "https://rupload.facebook.com/ig-api-upload/{ver}/{container}"
 
 
 class Instagram:
-    def __init__(self, ai_label=False):
-        self.ai_label = bool(ai_label)
-        self.ai_label_refused = False
+    def __init__(self):
         self.uid = env("IG_USER_ID", required=True)
         self.token = env("IG_ACCESS_TOKEN", required=True)
         self.ver = env("GRAPH_API_VERSION", "v23.0")
@@ -44,22 +42,10 @@ class Instagram:
 
     # ---- one attempt = new container -> upload bytes (retried) -> wait -> publish
     def _container(self, caption):
-        data = {"media_type": "REELS", "upload_type": "resumable", "caption": caption,
-                "share_to_feed": "true", "thumb_offset": str(COVER_MS), "access_token": self.token}
-        if self.ai_label:
-            data["is_ai_generated"] = "true"     # Instagram "AI info" label
-        r = requests.post(f"{self.base}/{self.uid}/media", timeout=60, data=data)
-        try:
-            return self._check(r)["id"]
-        except RuntimeError as e:
-            if not self.ai_label:
-                raise
-            # Meta refused the label field: post without it rather than not posting at all
-            log.warning("Instagram refused the AI label (%s) — posting without it", e)
-            self.ai_label = False
-            self.ai_label_refused = True
-            data.pop("is_ai_generated", None)
-            return self._check(requests.post(f"{self.base}/{self.uid}/media", timeout=60, data=data))["id"]
+        r = requests.post(f"{self.base}/{self.uid}/media", timeout=60, data={
+            "media_type": "REELS", "upload_type": "resumable", "caption": caption,
+            "share_to_feed": "true", "thumb_offset": str(COVER_MS), "access_token": self.token})
+        return self._check(r)["id"]
 
     def _upload(self, container, path, tries=3):
         """Upload the file into the container. Meta's upload server often refuses the first
@@ -123,25 +109,12 @@ class Instagram:
             self._upload(container, path)
             self._wait(container)
         except UploadRefused as e:
-            if self.ai_label:
-                # a container made WITH the AI-label field can accept the request but refuse every upload:
-                # try the same file once more in a container without the label
-                log.warning("Upload refused with the AI label (%s) — retrying without the label", e)
-                self.ai_label, self.ai_label_refused = False, True
-                try:
-                    container = self._container(caption)
-                    self._upload(container, path)
-                    self._wait(container)
-                    e = None
-                except UploadRefused as e2:
-                    e = e2
-            if e is not None:
-                # Meta refused the file: make an Instagram-spec copy and try once more in a new container
-                log.warning("Instagram refused the video (%s) — re-encoding to Instagram spec and retrying", e)
-                safe = instagram_safe_copy(path)
-                container = self._container(caption)
-                self._upload(container, safe)
-                self._wait(container)
+            # Meta refused the file: make an Instagram-spec copy and try once more in a new container
+            log.warning("Instagram refused the video (%s) — re-encoding to Instagram spec and retrying", e)
+            safe = instagram_safe_copy(path)
+            container = self._container(caption)
+            self._upload(container, safe)
+            self._wait(container)
         pub = self._check(requests.post(f"{self.base}/{self.uid}/media_publish", timeout=60,
                                         data={"creation_id": container, "access_token": self.token}))
         media_id = pub["id"]
@@ -151,8 +124,7 @@ class Instagram:
         except Exception:  # noqa: BLE001
             link = None
         log.info("Posted reel %s %s", media_id, link)
-        return {"media_id": media_id, "permalink": link, "ai_label": self.ai_label,
-                "ai_label_refused": self.ai_label_refused}
+        return {"media_id": media_id, "permalink": link}
 
 
 def _norm(s):
