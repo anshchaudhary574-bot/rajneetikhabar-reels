@@ -1,7 +1,7 @@
 name: Check setup
 
 # Run this once after adding your keys: Actions -> Check setup -> Run workflow.
-# It tests Gemini, Azure and Telegram, and prints your Telegram chat id.
+# It tests Gemini, Azure, Telegram and (if set) Instagram, and prints your Telegram chat id.
 on:
   workflow_dispatch:
 
@@ -26,4 +26,7 @@ jobs:
           AZURE_SPEECH_REGION: ${{ vars.AZURE_SPEECH_REGION }}
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          IG_USER_ID: ${{ secrets.IG_USER_ID }}
+          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+          GRAPH_API_VERSION: ${{ vars.GRAPH_API_VERSION }}
         run: python -m newsreel check
