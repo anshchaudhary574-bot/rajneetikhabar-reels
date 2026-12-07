@@ -67,7 +67,7 @@ lookback_hours: 30
 
 # ---- Safeguards ------------------------------------------------------
 neutrality_check: true  # second Gemini pass reviews every script; any issue -> not auto-posted
-ai_label: true          # ask Instagram to show the "AI info" label (posts anyway if refused)
+ai_label: false          # ask Instagram to show the "AI info" label (posts anyway if refused)
 
 # ---- Slide photos (Wikipedia / Wikimedia Commons only) ---------------
 photos: true
