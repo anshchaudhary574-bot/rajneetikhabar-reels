@@ -4,7 +4,7 @@
 # ---------------------------------------------------------------
 id: politics
 display_name: "RajneetiKhabar"
-handle: "@rajneetikhabar"          # if taken: @rajneetikhabar.ai or @rajneeti.khabar
+handle: "@rajneeti_khabar"
 tagline: "RAJNEETI NEWS"
 niche_description: >
   India national politics: Parliament (Lok Sabha, Rajya Sabha, bills, sessions),
