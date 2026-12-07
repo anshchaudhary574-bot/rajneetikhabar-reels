@@ -105,7 +105,7 @@ schedule:
 
 # false -> videos arrive on Telegram, you post manually.
 # true  -> posts to Instagram itself at the slot times (flagged videos never auto-post).
-auto_post: false
+auto_post: true
 send_reminders: true
 
 # Instagram allows only 5 hashtags per Reel: 3 about the story + these 2
