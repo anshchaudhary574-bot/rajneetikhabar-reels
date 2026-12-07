@@ -123,12 +123,25 @@ class Instagram:
             self._upload(container, path)
             self._wait(container)
         except UploadRefused as e:
-            # Meta refused the file: make an Instagram-spec copy and try once more in a new container
-            log.warning("Instagram refused the video (%s) — re-encoding to Instagram spec and retrying", e)
-            safe = instagram_safe_copy(path)
-            container = self._container(caption)
-            self._upload(container, safe)
-            self._wait(container)
+            if self.ai_label:
+                # a container made WITH the AI-label field can accept the request but refuse every upload:
+                # try the same file once more in a container without the label
+                log.warning("Upload refused with the AI label (%s) — retrying without the label", e)
+                self.ai_label, self.ai_label_refused = False, True
+                try:
+                    container = self._container(caption)
+                    self._upload(container, path)
+                    self._wait(container)
+                    e = None
+                except UploadRefused as e2:
+                    e = e2
+            if e is not None:
+                # Meta refused the file: make an Instagram-spec copy and try once more in a new container
+                log.warning("Instagram refused the video (%s) — re-encoding to Instagram spec and retrying", e)
+                safe = instagram_safe_copy(path)
+                container = self._container(caption)
+                self._upload(container, safe)
+                self._wait(container)
         pub = self._check(requests.post(f"{self.base}/{self.uid}/media_publish", timeout=60,
                                         data={"creation_id": container, "access_token": self.token}))
         media_id = pub["id"]
